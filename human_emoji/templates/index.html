@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CREATE YOUR OWN EMOJI WITH DEEP LEARNING FOR EMOTIONS</title>
+    <style>
+        body {
+            background-image: url('static/images/download.jpeg'); /* Replace 'background.jpg' with your image file */
+            background-size: cover;
+            background-repeat: no-repeat;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        h1 {
+            color: white;
+            padding-top: 20px;
+        }
+        #video_feed {
+            margin-top: 20px;
+            border: 2px solid white;
+        }
+        button {
+            margin-top: 20px;
+            margin-right: 10px;
+            padding: 10px 20px;
+            font-size: 18px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h1>CREATE YOUR OWN EMOJI WITH DEEP LEARNING FOR EMOTIONS</h1>
+    <img id="video_feed" src="" width="650" height="550" />
+    <br>
+    <button onclick="startStream()">Start Detection</button>
+    <button onclick="stopStream()">Stop Detection</button>
+
+    <script>
+        var videoInterval;
+
+        function startStream() {
+            document.getElementById('video_feed').src = "{{ url_for('video_feed') }}";
+            videoInterval = setInterval(refreshVideo, 1000); // Refresh video feed every 1 second
+        }
+
+        function stopStream() {
+            clearInterval(videoInterval); // Stop refreshing video feed
+            document.getElementById('video_feed').src = ""; // Clear video feed
+        }
+
+        function refreshVideo() {
+            document.getElementById('video_feed').src = "{{ url_for('video_feed') }}";
+        }
+    </script>
+</body>
+</html>
